@@ -1,0 +1,30 @@
+﻿# PHP dependencies
+/vendor/
+
+# Node dependencies
+/node_modules/
+
+# Build output
+/dist/
+/public/assets/js/*.map
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
