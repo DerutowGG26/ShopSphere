@@ -24,11 +24,13 @@ function renderProducts() {
         return;
     }
     productList.innerHTML = products
-        .map((product, index) => `
+        .map((product, index) => {
+        const quantity = cart.getProductQuantity(product.id);
+        return `
                 <article class="product-card">
                     <div
                         class="product-image"
-                        style="background-image: linear-gradient(rgba(0,0,0,0.02), rgba(0,0,0,0.02)), url('${product.image}')"
+                        style="background-image: url('${product.image}')"
                         role="img"
                         aria-label="${product.name}"
                     >
@@ -41,8 +43,15 @@ function renderProducts() {
                             <p>${product.description}</p>
                         </div>
 
+                        <div class="product-cart-status ${quantity === 0 ? 'hidden' : ''}">
+                            In cart: <strong>${quantity}</strong>
+                        </div>
+
                         <div class="product-bottom">
-                            <span class="product-price">${formatMoney(product.price)}</span>
+                            <span class="product-price">
+                                ${formatMoney(product.price)}
+                            </span>
+
                             <button
                                 class="button button-dark add-to-cart"
                                 data-add="${product.id}"
@@ -53,7 +62,8 @@ function renderProducts() {
                         </div>
                     </div>
                 </article>
-            `)
+            `;
+    })
         .join('');
 }
 function renderCart() {
@@ -67,7 +77,12 @@ function renderCart() {
             <div class="empty-cart">
                 <h2>Your cart is empty</h2>
                 <p>Discover our collection and find something you love.</p>
-                <button class="button button-dark" data-page="shop" type="button">
+
+                <button
+                    class="button button-dark"
+                    data-page="shop"
+                    type="button"
+                >
                     Explore products
                 </button>
             </div>
@@ -75,23 +90,48 @@ function renderCart() {
         return;
     }
     const cartItems = items
-        .map((item) => `
+        .map(({ product, quantity }) => `
                 <article class="cart-item">
                     <div class="cart-item-info">
-                        <h3>${item.name}</h3>
-                        <p>${item.description}</p>
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
                     </div>
 
-                    <span class="cart-item-price">${formatMoney(item.price)}</span>
+                    <div class="cart-quantity">
+                        <button
+                            class="quantity-button"
+                            data-decrease="${product.id}"
+                            type="button"
+                            aria-label="Decrease quantity"
+                        >
+                            −
+                        </button>
 
-                    <button
-                        class="remove-button"
-                        data-remove="${item.id}"
-                        type="button"
-                        aria-label="Remove ${item.name} from cart"
-                    >
-                        Remove
-                    </button>
+                        <span class="quantity-value">${quantity}</span>
+
+                        <button
+                            class="quantity-button"
+                            data-increase="${product.id}"
+                            type="button"
+                            aria-label="Increase quantity"
+                        >
+                            +
+                        </button>
+                    </div>
+
+                    <div class="cart-item-actions">
+                        <span class="cart-item-price">
+                            ${formatMoney(product.price * quantity)}
+                        </span>
+
+                        <button
+                            class="remove-button"
+                            data-remove-item="${product.id}"
+                            type="button"
+                        >
+                            Remove
+                        </button>
+                    </div>
                 </article>
             `)
         .join('');
@@ -106,7 +146,11 @@ function renderCart() {
                 <strong>${formatMoney(cart.getTotal())}</strong>
             </div>
 
-            <button class="button button-dark" data-page="shop" type="button">
+            <button
+                class="button button-dark"
+                data-page="shop"
+                type="button"
+            >
                 Continue shopping
             </button>
         </div>
@@ -122,20 +166,28 @@ document.addEventListener('click', (event) => {
         showPage(pageLink.dataset.page ?? 'about');
         return;
     }
-    const addButton = event.target.closest('[data-add]');
+    const addButton = event.target.closest('[data-add], [data-increase]');
     if (addButton) {
-        const productId = Number(addButton.dataset.add);
+        const productId = Number(addButton.dataset.add ?? addButton.dataset.increase);
         const product = products.find((item) => item.id === productId);
         if (product) {
             cart.addProduct(product);
+            renderProducts();
             renderCart();
         }
         return;
     }
-    const removeButton = event.target.closest('[data-remove]');
+    const decreaseButton = event.target.closest('[data-decrease]');
+    if (decreaseButton) {
+        cart.removeProduct(Number(decreaseButton.dataset.decrease));
+        renderProducts();
+        renderCart();
+        return;
+    }
+    const removeButton = event.target.closest('[data-remove-item]');
     if (removeButton) {
-        const productId = Number(removeButton.dataset.remove);
-        cart.removeProduct(productId);
+        cart.removeItem(Number(removeButton.dataset.removeItem));
+        renderProducts();
         renderCart();
     }
 });
