@@ -9,6 +9,7 @@
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
         "skipLibCheck": true,
+        "types": ["jest"],
         "rootDir": "frontend/src/ts",
         "outDir": "public/assets/js",
         "sourceMap": true

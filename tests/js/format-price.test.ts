@@ -1,4 +1,5 @@
-﻿import { formatPrice } from '../../frontend/src/ts/utils/format-price';
+﻿import { describe, it, expect } from '@jest/globals';
+import { formatPrice } from '../../frontend/src/ts/utils/format-price';
 
 describe('formatPrice', () => {
     it('formats a price in Polish złoty', () => {
