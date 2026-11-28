@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="ShopSphere — a modern online store with carefully selected everyday products."
+        />
+        <title>ShopSphere — Modern Online Store</title>
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <script type="module" src="assets/js/app.js"></script>
+    </head>
+    <body>
+        <header class="header">
+            <a class="logo" href="#" data-page="about">ShopSphere<span>.</span></a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <button class="nav-link active" data-page="about">About us</button>
+                <button class="nav-link" data-page="shop">Shop</button>
+                <button class="nav-link cart-link" data-page="cart">
+                    Cart <span id="cart-count">0</span>
+                </button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="about-page" class="page about-page">
+                <div class="hero">
+                    <p class="eyebrow">WELCOME TO SHOPSPHERE</p>
+                    <h1>Simple shopping.<br />Better everyday.</h1>
+                    <p class="hero-description">
+                        Discover thoughtfully selected products designed to make your everyday
+                        life simpler, more comfortable and more inspiring.
+                    </p>
+                    <button class="button button-dark" data-page="shop">Explore products</button>
+                </div>
+
+                <section class="about-section">
+                    <div>
+                        <p class="eyebrow">OUR STORY</p>
+                        <h2>Shopping made simple.</h2>
+                    </div>
+                    <p>
+                        ShopSphere is a modern online store concept focused on simplicity,
+                        usability and a comfortable shopping experience. Our goal is to make
+                        discovering and purchasing everyday products easy.
+                    </p>
+                </section>
+
+                <section class="team-section">
+                    <p class="eyebrow">THE PEOPLE BEHIND THE PROJECT</p>
+                    <h2>Meet our team</h2>
+
+                    <div class="team-grid">
+                        <article class="team-card">
+                            <h3>Team members</h3>
+                            <p>GitHub 1st member: @username</p>
+                            <p>GitHub 2nd member: @username</p>
+                            <p>Contribution: Project development</p>
+                        </article>
+                    </div>
+                </section>
+            </section>
+
+            <section id="shop-page" class="page shop-page hidden">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">OUR COLLECTION</p>
+                        <h1>Discover our products</h1>
+                    </div>
+                    <p>Simple essentials for everyday life.</p>
+                </div>
+
+                <div id="product-list" class="product-grid"></div>
+            </section>
+
+            <section id="cart-page" class="page cart-page hidden">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">YOUR SELECTION</p>
+                        <h1>Shopping cart</h1>
+                    </div>
+                </div>
+
+                <div id="cart-content" class="cart-content"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <a class="logo" href="#" data-page="about">ShopSphere<span>.</span></a>
+            <p>© 2026 ShopSphere. Created as an educational project.</p>
+        </footer>
+    </body>
+</html>
