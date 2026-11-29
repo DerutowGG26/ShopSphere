@@ -8,10 +8,75 @@ const cartCount = document.querySelector('#cart-count');
 const productSearch = document.querySelector('#product-search');
 const categoryFilter = document.querySelector('#category-filter');
 const resultsCount = document.querySelector('#results-count');
+const productModal = document.querySelector('#product-modal');
+const productModalContent = document.querySelector('#product-model-content');
 const formatMoney = (amount) => new Intl.NumberFormat('en-PL', {
     style: 'currency',
     currency: 'PLN',
 }).format(amount);
+function openProductDetails(productId) {
+    if (!productModal || !productModalContent) {
+        return;
+    }
+    const product = products.find((item) => item.id === productId);
+    if (!product) {
+        return;
+    }
+    const quantity = cart.getProductQuantity(product.id);
+    const imageStyle = product.image
+        ? `background-image: url('${product.image}')`
+        : '';
+    productModalContent.innerHTML = `
+        <button
+            class="modal-close"
+            data-modal-close
+            type="button"
+            aria-label="Close product details"
+        >
+            ×
+        </button>
+
+        <div class="modal-layout">
+            <div
+                class="modal-image"
+                style="${imageStyle}"
+                role="img"
+                aria-label="${product.name}"
+            >
+                ${product.image
+        ? ''
+        : '<span class="modal-image-placeholder">Image coming soon</span>'}
+            </div>
+
+            <div class="modal-details">
+                <p class="eyebrow">${product.category}</p>
+
+                <h2 id="modal-product-name">${product.name}</h2>
+
+                <p class="modal-description">
+                    ${product.description}
+                </p>
+
+                <div class="modal-price">
+                    ${formatMoney(product.price)}
+                </div>
+
+                <p class="modal-cart-status">
+                    In your cart: <strong>${quantity}</strong>
+                </p>
+
+                <button
+                    class="button button-dark modal-add-button"
+                    data-modal-add="${product.id}"
+                    type="button"
+                >
+                    Add to cart
+                </button>
+            </div>
+        </div>
+    `;
+    productModal.showModal();
+}
 function showPage(pageName) {
     document.querySelectorAll('.page').forEach((page) => {
         page.classList.toggle('hidden', page.id !== `${pageName}-page`);
@@ -56,8 +121,17 @@ function renderProducts() {
                         role="img"
                         aria-label="${product.name}"
                     >
-                        <span>${String(index + 1).padStart(2, '0')}</span>
-                        <span class="product-category-label">${product.category}</span>
+                        <span class="product-image-number">
+                            ${String(index + 1).padStart(2, '0')}
+                        </span>
+
+                        <span class="product-category-label">
+                            ${product.category}
+                        </span>
+
+                        ${product.image
+            ? ''
+            : '<span class="image-placeholder">Image coming soon</span>'}
                     </div>
 
                     <div class="product-info">
@@ -75,13 +149,23 @@ function renderProducts() {
                                 ${formatMoney(product.price)}
                             </span>
 
-                            <button
-                                class="button button-dark add-to-cart"
-                                data-add="${product.id}"
-                                type="button"
-                            >
-                                Add to cart
-                            </button>
+                            <div class="product-actions">
+                                <button
+                                    class="button button-light"
+                                    data-details="${product.id}"
+                                    type="button"
+                                >
+                                    Details
+                                </button>
+
+                                <button
+                                    class="button button-dark add-to-cart"
+                                    data-add="${product.id}"
+                                    type="button"
+                                >
+                                    Add to cart
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -191,14 +275,29 @@ document.addEventListener('click', (event) => {
         showPage(pageLink.dataset.page ?? 'about');
         return;
     }
-    const addButton = event.target.closest('[data-add], [data-increase]');
+    const closeButton = event.target.closest('[data-modal-close]');
+    if (closeButton) {
+        productModal?.close();
+        return;
+    }
+    const detailsButton = event.target.closest('[data-details]');
+    if (detailsButton) {
+        openProductDetails(Number(detailsButton.dataset.details));
+        return;
+    }
+    const addButton = event.target.closest('[data-add], [data-increase], [data-modal-add]');
     if (addButton) {
-        const productId = Number(addButton.dataset.add ?? addButton.dataset.increase);
+        const productId = Number(addButton.dataset.add ??
+            addButton.dataset.increase ??
+            addButton.dataset.modalAdd);
         const product = products.find((item) => item.id === productId);
         if (product) {
             cart.addProduct(product);
             renderProducts();
             renderCart();
+            if (addButton.hasAttribute('data-modal-add')) {
+                openProductDetails(productId);
+            }
         }
         return;
     }
@@ -214,6 +313,11 @@ document.addEventListener('click', (event) => {
         cart.removeItem(Number(removeButton.dataset.removeItem));
         renderProducts();
         renderCart();
+    }
+});
+productModal?.addEventListener('click', (event) => {
+    if (event.target === productModal) {
+        productModal.close();
     }
 });
 renderProducts();
