@@ -6,7 +6,7 @@ export const products: Product[] = [
         name: 'Minimalist Desk Lamp',
         description: 'Modern desk lamp with a clean design.',
         price: 129.99,
-        image: '',
+        image: 'assets/images/products/product-01.jpg',
         category: 'Home',
     },
     {
@@ -14,7 +14,7 @@ export const products: Product[] = [
         name: 'Wireless Headphones',
         description: 'Comfortable headphones for everyday use.',
         price: 249.99,
-        image: '',
+        image: 'assets/images/products/product-02.jpg',
         category: 'Electronics',
     },
     {
@@ -22,7 +22,7 @@ export const products: Product[] = [
         name: 'Ceramic Coffee Mug',
         description: 'Elegant ceramic mug for your morning coffee.',
         price: 39.99,
-        image: '',
+        image: 'assets/images/products/product-03.jpg',
         category: 'Home',
     },
     {
@@ -30,7 +30,7 @@ export const products: Product[] = [
         name: 'Modern Backpack',
         description: 'Practical backpack for work and travel.',
         price: 179.99,
-        image: '',
+        image: 'assets/images/products/product-04.jpg',
         category: 'Accessories',
     },
     {
@@ -38,7 +38,7 @@ export const products: Product[] = [
         name: 'Mechanical Keyboard',
         description: 'Compact mechanical keyboard for work and gaming.',
         price: 329.99,
-        image: '',
+        image: 'assets/images/products/product-05.jpg',
         category: 'Electronics',
     },
     {
@@ -46,7 +46,7 @@ export const products: Product[] = [
         name: 'Wireless Mouse',
         description: 'Ergonomic wireless mouse with precise tracking.',
         price: 119.99,
-        image: '',
+        image: 'assets/images/products/product-06.jpg',
         category: 'Electronics',
     },
     {
@@ -54,7 +54,7 @@ export const products: Product[] = [
         name: 'Bluetooth Speaker',
         description: 'Portable speaker with rich and balanced sound.',
         price: 199.99,
-        image: '',
+        image: 'assets/images/products/product-07.jpg',
         category: 'Electronics',
     },
     {
@@ -62,7 +62,7 @@ export const products: Product[] = [
         name: 'USB-C Hub',
         description: 'Multiport adapter for your everyday devices.',
         price: 89.99,
-        image: '',
+        image: 'assets/images/products/product-08.jpg',
         category: 'Electronics',
     },
     {
@@ -70,7 +70,7 @@ export const products: Product[] = [
         name: 'Portable SSD',
         description: 'Compact external storage for your files.',
         price: 299.99,
-        image: '',
+        image: 'assets/images/products/product-09.jpg',
         category: 'Electronics',
     },
     {
@@ -78,7 +78,7 @@ export const products: Product[] = [
         name: 'Monitor Stand',
         description: 'Minimalist stand for a cleaner desk setup.',
         price: 149.99,
-        image: '',
+        image: 'assets/images/products/product-10.jpg',
         category: 'Home',
     },
     {
@@ -86,7 +86,7 @@ export const products: Product[] = [
         name: 'Desk Organizer',
         description: 'Keep your workspace neat and organized.',
         price: 59.99,
-        image: '',
+        image: 'assets/images/products/product-11.jpg',
         category: 'Home',
     },
     {
@@ -94,7 +94,7 @@ export const products: Product[] = [
         name: 'Glass Water Bottle',
         description: 'Reusable glass bottle for everyday hydration.',
         price: 49.99,
-        image: '',
+        image: 'assets/images/products/product-12.jpg',
         category: 'Lifestyle',
     },
     {
@@ -102,7 +102,7 @@ export const products: Product[] = [
         name: 'Stainless Steel Bottle',
         description: 'Insulated bottle that keeps drinks at the right temperature.',
         price: 79.99,
-        image: '',
+        image: 'assets/images/products/product-13.jpg',
         category: 'Lifestyle',
     },
     {
@@ -110,7 +110,7 @@ export const products: Product[] = [
         name: 'Travel Wallet',
         description: 'Compact wallet for cards and travel documents.',
         price: 69.99,
-        image: '',
+        image: 'assets/images/products/product-14.jpg',
         category: 'Accessories',
     },
     {
@@ -118,7 +118,7 @@ export const products: Product[] = [
         name: 'Leather Card Holder',
         description: 'Slim card holder with a minimalist design.',
         price: 89.99,
-        image: '',
+        image: 'assets/images/products/product-15.jpg',
         category: 'Accessories',
     },
     {
@@ -126,7 +126,7 @@ export const products: Product[] = [
         name: 'Everyday Tote Bag',
         description: 'Simple and spacious bag for everyday essentials.',
         price: 99.99,
-        image: '',
+        image: 'assets/images/products/product-16.jpg',
         category: 'Accessories',
     },
     {
@@ -134,7 +134,7 @@ export const products: Product[] = [
         name: 'Minimalist Notebook',
         description: 'A clean notebook for ideas, plans and notes.',
         price: 29.99,
-        image: '',
+        image: 'assets/images/products/product-17.jpg',
         category: 'Lifestyle',
     },
     {
@@ -142,7 +142,7 @@ export const products: Product[] = [
         name: 'Premium Desk Mat',
         description: 'Smooth desk mat for a comfortable workspace.',
         price: 79.99,
-        image: '',
+        image: 'assets/images/products/product-18.jpg',
         category: 'Home',
     },
     {
@@ -150,7 +150,7 @@ export const products: Product[] = [
         name: 'Laptop Sleeve',
         description: 'Protective sleeve for your everyday laptop.',
         price: 119.99,
-        image: '',
+        image: 'assets/images/products/product-19.jpg',
         category: 'Accessories',
     },
     {
@@ -158,7 +158,7 @@ export const products: Product[] = [
         name: 'Aluminium Phone Stand',
         description: 'Adjustable stand for your smartphone.',
         price: 49.99,
-        image: '',
+        image: 'assets/images/products/product-20.jpg',
         category: 'Electronics',
     },
     {
@@ -166,7 +166,7 @@ export const products: Product[] = [
         name: 'Smart LED Bulb',
         description: 'Smart lighting with adjustable brightness.',
         price: 59.99,
-        image: '',
+        image: 'assets/images/products/product-21.jpg',
         category: 'Electronics',
     },
     {
@@ -174,7 +174,7 @@ export const products: Product[] = [
         name: 'Ceramic Vase',
         description: 'Decorative vase with a simple modern shape.',
         price: 89.99,
-        image: '',
+        image: 'assets/images/products/product-22.jpg',
         category: 'Home',
     },
     {
@@ -182,7 +182,7 @@ export const products: Product[] = [
         name: 'Scented Candle',
         description: 'A subtle fragrance for a relaxing atmosphere.',
         price: 54.99,
-        image: '',
+        image: 'assets/images/products/product-23.jpg',
         category: 'Home',
     },
     {
@@ -190,7 +190,7 @@ export const products: Product[] = [
         name: 'Cotton Throw Blanket',
         description: 'Soft throw blanket for your living space.',
         price: 159.99,
-        image: '',
+        image: 'assets/images/products/product-24.jpg',
         category: 'Home',
     },
     {
@@ -198,7 +198,7 @@ export const products: Product[] = [
         name: 'Yoga Mat',
         description: 'Comfortable non-slip mat for daily exercise.',
         price: 99.99,
-        image: '',
+        image: 'assets/images/products/product-25.jpg',
         category: 'Lifestyle',
     },
     {
@@ -206,7 +206,7 @@ export const products: Product[] = [
         name: 'Resistance Bands',
         description: 'Compact resistance bands for home workouts.',
         price: 39.99,
-        image: '',
+        image: 'assets/images/products/product-26.jpg',
         category: 'Lifestyle',
     },
     {
@@ -214,7 +214,7 @@ export const products: Product[] = [
         name: 'Travel Organizer',
         description: 'Keep your travel accessories in one place.',
         price: 49.99,
-        image: '',
+        image: 'assets/images/products/product-27.jpg',
         category: 'Accessories',
     },
     {
@@ -222,7 +222,7 @@ export const products: Product[] = [
         name: 'Reusable Coffee Cup',
         description: 'Reusable cup for coffee on the go.',
         price: 44.99,
-        image: '',
+        image: 'assets/images/products/product-28.jpg',
         category: 'Lifestyle',
     },
     {
@@ -230,7 +230,7 @@ export const products: Product[] = [
         name: 'Wireless Charger',
         description: 'Convenient wireless charging for compatible devices.',
         price: 99.99,
-        image: '',
+        image: 'assets/images/products/product-29.jpg',
         category: 'Electronics',
     },
     {
@@ -238,7 +238,7 @@ export const products: Product[] = [
         name: 'Compact Umbrella',
         description: 'Lightweight umbrella for unpredictable weather.',
         price: 69.99,
-        image: '',
+        image: 'assets/images/products/product-30.jpg',
         category: 'Lifestyle',
     },
 ];
