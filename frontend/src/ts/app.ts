@@ -1,11 +1,17 @@
 import { products } from './data/products.js';
 import { Cart } from './services/cart.js';
+import { filterProducts } from './utils/filter-products.js';
+import type { ProductCategoryFilter } from './types/product.js';
 
 const cart = new Cart();
 
 const productList = document.querySelector<HTMLDivElement>('#product-list');
 const cartContent = document.querySelector<HTMLDivElement>('#cart-content');
 const cartCount = document.querySelector<HTMLSpanElement>('#cart-count');
+
+const productSearch = document.querySelector<HTMLInputElement>('#product-search');
+const categoryFilter = document.querySelector<HTMLSelectElement>('#category-filter');
+const resultsCount = document.querySelector<HTMLParagraphElement>('#results-count');
 
 const formatMoney = (amount: number): string =>
     new Intl.NumberFormat('en-PL', {
@@ -32,19 +38,44 @@ function renderProducts(): void {
         return;
     }
 
-    productList.innerHTML = products
+    const searchTerm = productSearch?.value ?? '';
+    const selectedCategory = (categoryFilter?.value ?? 'All') as ProductCategoryFilter;
+
+    const filteredProducts = filterProducts(products, searchTerm, selectedCategory);
+
+    if (resultsCount) {
+        resultsCount.textContent = `${filteredProducts.length} products`;
+    }
+
+    if (filteredProducts.length === 0) {
+        productList.innerHTML = `
+            <div class="no-products">
+                <h2>No products found</h2>
+                <p>Try another search or select a different category.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    productList.innerHTML = filteredProducts
         .map((product, index) => {
             const quantity = cart.getProductQuantity(product.id);
+
+            const imageStyle = product.image
+                ? `background-image: url('${product.image}')`
+                : '';
 
             return `
                 <article class="product-card">
                     <div
                         class="product-image"
-                        style="background-image: url('${product.image}')"
+                        style="${imageStyle}"
                         role="img"
                         aria-label="${product.name}"
                     >
-                        <span>0${index + 1}</span>
+                        <span>${String(index + 1).padStart(2, '0')}</span>
+                        <span class="product-category-label">${product.category}</span>
                     </div>
 
                     <div class="product-info">
@@ -175,6 +206,9 @@ function renderCart(): void {
         </div>
     `;
 }
+
+productSearch?.addEventListener('input', renderProducts);
+categoryFilter?.addEventListener('change', renderProducts);
 
 document.addEventListener('click', (event: MouseEvent) => {
     if (!(event.target instanceof Element)) {

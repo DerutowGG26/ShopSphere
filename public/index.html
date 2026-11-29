@@ -73,7 +73,34 @@
                     <p>Simple essentials for everyday life.</p>
                 </div>
 
-                <div id="product-list" class="product-grid"></div>
+                <div class="catalog-controls">
+    <label class="search-box">
+        <span>Search products</span>
+        <input
+            id="product-search"
+            type="search"
+            placeholder="Search by product name..."
+            autocomplete="off"
+        />
+    </label>
+
+    <label class="category-filter">
+        <span>Category</span>
+        <select id="category-filter">
+            <option value="All">All categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Home">Home</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Lifestyle">Lifestyle</option>
+        </select>
+    </label>
+
+    <p id="results-count" class="results-count" aria-live="polite">
+        30 products
+    </p>
+</div>
+
+<div id="product-list" class="product-grid"></div>
             </section>
 
             <section id="cart-page" class="page cart-page hidden">
