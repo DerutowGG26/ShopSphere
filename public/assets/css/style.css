@@ -36,7 +36,10 @@ a {
     color: inherit;
     text-decoration: none;
 }
-
+#name1, #name2 {
+    color: #4682B4;
+    text-decoration: bold;
+}
 .header {
     height: 82px;
     padding: 0 8%;
